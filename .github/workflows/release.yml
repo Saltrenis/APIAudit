@@ -23,7 +23,7 @@ jobs:
             GOOS=$GOOS GOARCH=$GOARCH go build -ldflags="-s -w -X main.version=${{ github.ref_name }}" -o "dist/apiaudit-${GOOS}-${GOARCH}${EXT}" ./cmd/apiaudit
           done
           cd dist && sha256sum * > checksums.txt
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
           generate_release_notes: true
